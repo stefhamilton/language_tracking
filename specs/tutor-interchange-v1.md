@@ -164,7 +164,7 @@ to drill it.
 | `name` | string | Short concept label. |
 | `description` | string | One-line explanation. |
 | `mastered` | boolean | True once bloom_level ≥ 3 (Applying). |
-| `bloom_level` | string | Current Bloom's Taxonomy level label (e.g. `"Level 3: Applying"`). |
+| `bloom_level` | string | Highest Bloom's Taxonomy level completed (e.g. `"Level 3: Applying"`), or `"Not yet assessed"` for a concept with none. |
 | `srs_state` | object | Scheduling state (see below). |
 
 ##### `srs_state`
@@ -240,7 +240,7 @@ so the dashboard can update SRS state, Bloom levels, and mastery flags.
     "concept_results": [
       {
         "name": "Spatial Pointing (ari vs. diri)",
-        "bloom_level_before": "Level 1: Remembering",
+        "bloom_level_before": "Level 2: Understanding",
         "bloom_level_after": "Level 3: Applying",
         "mastered": true,
         "review": {
@@ -269,9 +269,9 @@ so the dashboard can update SRS state, Bloom levels, and mastery flags.
       {
         "concept": "Spatial Pointing (ari vs. diri)",
         "previous_step_index": 1,
-        "new_step_index": 2,
-        "consecutive_first_try_passes": 3,
-        "next_review_due": "2026-08-13T10:25:00Z"
+        "new_step_index": 0,
+        "consecutive_first_try_passes": 0,
+        "next_review_due": "2026-08-10T10:25:00Z"
       }
     ],
     "new_vocab_discovered": [
@@ -311,9 +311,9 @@ One entry per concept that was reviewed or assessed during the session.
 |-------|------|-------------|
 | `name` | string | Concept name (must match a `concepts[].name` from the context payload). |
 | `bloom_level_before` | string | Bloom level at session start (from context). |
-| `bloom_level_after` | string | Bloom level assessed by tutor at session end. |
+| `bloom_level_after` | string | Highest level completed by session end. Levels are completed one at a time through level challenges. |
 | `mastered` | boolean | True if `bloom_level_after` is Level 3 or above. |
-| `review` | object | The review event for this concept (see below). |
+| `review` | object | The SRS review event (see below). Omitted if the concept only had a level challenge. |
 
 ##### `review`
 
@@ -359,6 +359,8 @@ should not need to recompute scheduling.
 3. **First-try fail, final fail** → same as (2), but tutor should flag the
    concept in `session_summary.notes`.
 4. Next review due = `review.date + interval_sequence_days[new_step_index]` days.
+5. Level increase overrides the above: step `0`, streak `0`, due tomorrow.
+6. A failed level challenge does not change the step or streak.
 
 #### `new_vocab_discovered[]`
 
@@ -408,8 +410,9 @@ A concept is considered **graduated** (fully retained) when:
 - `current_step_index == len(intervals) - 1` AND
 - `consecutive_first_try_passes >= len(intervals)`
 
-Graduated concepts are still included in the context but marked with
-`mastered: true`. The tutor may spot-check them at lower frequency.
+Graduated concepts are still included in the context. Graduation is separate
+from `mastered`, which depends only on the Bloom level. The tutor may spot-check
+graduated concepts at lower frequency.
 
 ---
 
