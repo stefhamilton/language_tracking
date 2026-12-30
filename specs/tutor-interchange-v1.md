@@ -326,7 +326,9 @@ One entry per concept that was reviewed or assessed during the session.
 
 #### `vocab_results[]`
 
-Per-word outcomes. Only words actually tested in the session are listed.
+Per-word outcomes. Only words tested in an isolated vocab drill are listed.
+Sentence turns never produce a vocab pass or fail; they are scored only against
+the targeted grammar concept.
 
 | Field | Type | Description |
 |-------|------|-------------|

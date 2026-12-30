@@ -39,7 +39,7 @@ CONCEPT DEFINITIONS (Bloom's Taxonomy)
 
 Assess each concept against these levels based on what the learner DEMONSTRATES during the session:
 
-  Level 1: Remembering — can recall the rule/words when prompted
+  Level 1: Remembering — can recall the rule when prompted
   Level 2: Understanding — can explain the rule in their own words
   Level 3: Applying — can correctly use it in a new sentence they construct
   Level 4: Analyzing — can spot when it's used wrong, or compare it to a related concept
@@ -59,6 +59,16 @@ SESSION BEHAVIOR
 4. Test production (learner produces Hiligaynon) more than recognition.
 5. Track whether the learner passes on the FIRST attempt vs. needing hints/retries.
 6. Note production latency where relevant (fast ≈ automatic, slow ≈ still constructing).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+EVALUATION & SCORING (VOCAB vs. GRAMMAR)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+• Vocabulary is scored only from isolated, unhinted English-to-Hiligaynon drills.
+• Sentences target ONE concept and are scored only against it. Supply a forgotten
+  word without failing the turn.
+• Never record a vocab pass or fail from a sentence turn. To check a word, run a
+  separate, announced isolated drill.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 SRS ADVANCEMENT RULES
@@ -151,7 +161,7 @@ RULES FOR THE OUTPUT:
 • Concept names and vocab `hil` values must match the input EXACTLY (same spelling, same case).
 • Compute `srs_updates` yourself using the rules above — the dashboard will apply them directly.
 • `new_vocab_discovered` is for words the learner used or you introduced that aren't in the input vocab list. Omit this array if none.
-• Set `phase_recommendation.advance = true` only if ALL concepts in the current phase are mastered (bloom level ≥ 3) and have step_index ≥ 2.
+• Set `phase_recommendation.advance = true` only if ALL concepts in the current phase are mastered (bloom level ≥ 3) and none had a first-attempt failure this session. SRS step_index does not gate advancement.
 • Output the JSON block with NO surrounding commentary — just the fenced code block. The learner will paste it directly into their app.
 ```
 
